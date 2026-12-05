@@ -31,6 +31,7 @@ This project is a team of expert AI advisors for a consultant planning to open a
 - **Run the whole session as the orchestrator:** `claude --agent orchestrator`. Its `Agent(...)` allowlist then limits it to the team's experts.
 - **Grow or fix the team:** `/team-builder [request]` or `@agent-architect ...` (e.g. "add an alcohol licensing specialist", "update the minimum wage in every skill").
 - **Give an agent documents:** drop files into `knowledge/[agent-name]/`, e.g. a lease draft into `knowledge/business-lease-attorney/`.
+- **Export an agent as a claude.ai skill:** `python3 exports/build_skill_export.py [agent-name] --export-name [skill-name]` (see `exports/README.md`).
 - **Example prompts:** see `docs/how-to-talk-to-your-experts.md`.
 - **Check the team's wiring:** `python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py`
 
