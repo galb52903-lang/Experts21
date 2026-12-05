@@ -138,6 +138,7 @@ When this was run, the orchestrator brought in `fpa-lead`, `culinary-advisor`, `
 
 ## 4. Tips for better answers
 
+- **Give the experts your documents:** put a lease draft in `knowledge/business-lease-attorney/`, roaster quotes in `knowledge/coffee-sourcing-specialist/`, and your budget ceiling and decisions in `knowledge/orchestrator/`. Each agent reads its own folder before answering. Agent names, models and personas are in [agent-brains.md](agent-brains.md).
 - **State the decision and your constraints:** budget, site, dates, concept, and your appetite for risk. The experts don't see your earlier chat unless the orchestrator passes it on, so put the key facts in the question.
 - **Say what form you want:** "under 300 words", "as a table", "a checklist", "a week-by-week plan".
 - **Steer the team if you need to:** "include the risk-manager", "skip marketing for now", "have the fpa-lead check the numbers from the beverage director".

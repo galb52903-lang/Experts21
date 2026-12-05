@@ -10,6 +10,8 @@ Checks:
 - every skill has a SKILL.md with a description under 1,536 characters and no angle brackets
 - skills with `context: fork` point at an existing agent
 - every expert agent is in the orchestrator's Agent(...) allowlist, the routing table and the roster
+- every agent sets a valid `model`, has a persona ("Who you are"), reads its knowledge folder,
+  and knowledge/[agent-name]/README.md exists; docs/agent-brains.md lists every agent
 - the team has between 10 and 50 agents
 Exits 1 if any error is found.
 """
@@ -137,6 +139,17 @@ else:
             warnings.append(f"{rel(path)}: expert agent has the Agent tool; only the orchestrator should delegate")
         if name not in INFRA and "research-synthesis" not in sk_list:
             warnings.append(f"{rel(path)}: expert agent does not preload research-synthesis")
+        model = fm.get("model")
+        if not model:
+            errors.append(f"{rel(path)}: missing model (use opus, sonnet or haiku)")
+        elif model not in ("opus", "sonnet", "haiku", "fable", "inherit") and not model.startswith("claude-"):
+            errors.append(f"{rel(path)}: unknown model '{model}'")
+        if "## Who you are" not in body:
+            errors.append(f"{rel(path)}: missing '## Who you are' persona section")
+        if f"knowledge/{name}/" not in body:
+            errors.append(f"{rel(path)}: system prompt does not tell the agent to read knowledge/{name}/")
+        if not os.path.isfile(os.path.join(ROOT, "knowledge", name, "README.md")):
+            errors.append(f"knowledge/{name}/README.md missing")
         agents[name] = dict(fm=fm, tools=tools)
 
 experts = sorted(n for n in agents if n not in INFRA)
@@ -181,6 +194,24 @@ if os.path.isfile(ROSTER):
             errors.append(f"docs/expert-roster.md does not mention skill '{d}'")
 else:
     errors.append("docs/expert-roster.md missing")
+
+BRAINS = os.path.join(ROOT, "docs", "agent-brains.md")
+if os.path.isfile(BRAINS):
+    btext = open(BRAINS, encoding="utf-8").read()
+    for n, a in agents.items():
+        if f"`{n}`" not in btext:
+            errors.append(f"docs/agent-brains.md does not list agent '{n}'")
+        else:
+            row = next((l for l in btext.splitlines() if l.startswith(f"| `{n}` |")), "")
+            if a["fm"].get("model") and f"| {a['fm']['model']} |" not in row:
+                errors.append(f"docs/agent-brains.md model for '{n}' does not match its file ({a['fm']['model']})")
+else:
+    errors.append("docs/agent-brains.md missing")
+kdir = os.path.join(ROOT, "knowledge")
+if os.path.isdir(kdir):
+    for d in os.listdir(kdir):
+        if os.path.isdir(os.path.join(kdir, d)) and d not in agents and d != "shared":
+            warnings.append(f"knowledge/{d}/ has no matching agent")
 
 if not 10 <= len(agents) <= 50:
     errors.append(f"team has {len(agents)} agents; keep it between 10 and 50")

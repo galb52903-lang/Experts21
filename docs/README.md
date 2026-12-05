@@ -20,6 +20,7 @@ Research date: **December 2026**. Figures change: check anything time-sensitive 
 | — | [sources.md](sources.md) | Source list with what each one supports | All |
 | — | [expert-roster.md](expert-roster.md) | The 24 expert agents, their 29 skills, and which agents share each skill | Consultant / orchestrator |
 | — | [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | Example prompts; how to ask one expert or the whole team | Consultant |
+| — | [agent-brains.md](agent-brains.md) | Each agent's model, persona and knowledge folder | Consultant / agent-architect |
 
 ## Ten things every agent should know
 

@@ -21,7 +21,10 @@ description: "Rules and checklist for creating or improving project subagents (.
 ## Team conventions
 - Experts: `tools: Read, Grep, Glob, WebSearch, WebFetch, Skill`; always preload `research-synthesis` plus their domain skills.
 - Every agent is grounded in `docs/` and uses the [Sourced]/[Estimate]/[Verify] labels.
-- Agent body sections: Role, Read first, Focus, How to answer, Hand-offs, Boundaries.
+- Every agent sets `model:` by the brain rule: **opus** for deep strategy, legal and financial judgment (costly or irreversible calls); **sonnet** for most specialist work; **haiku** for fast, simple lookups and checklists. Record the choice and reason in `docs/agent-brains.md`.
+- Every agent has a persona: a unique first name, a voice and a working style, in a `## Who you are` section placed right after the opening line. Personality shapes tone only.
+- Every agent has `knowledge/[agent-name]/README.md` (what documents belong there) and a `## Always read your knowledge folder first` section in its body (copy the wording from an existing agent and change the folder path).
+- Agent body sections: intro line, Who you are, Always read your knowledge folder first, Role, Read first, Focus, How to answer, Hand-offs, Boundaries.
 
 ## Change checklist (do ALL of these on every change)
 1. Check `docs/expert-roster.md` for an existing agent or skill that already covers the need. Improve rather than duplicate.
@@ -30,9 +33,10 @@ description: "Rules and checklist for creating or improving project subagents (.
 4. Update `docs/expert-roster.md` (agent table, skill table with "Used by", matrix).
 5. Update the routing table in `.claude/skills/expert-routing/SKILL.md` for new or renamed agents.
 6. Update the `Agent(...)` allowlist in `.claude/agents/orchestrator.md` tools.
-7. Update counts and lists in `CLAUDE.md` if they changed.
-8. Run `python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py` and fix every error.
-9. Keep the team between 10 and 50 agents.
+7. Update `docs/agent-brains.md` (name, brain, reason, voice, style, knowledge folder) and create `knowledge/[agent-name]/README.md` for any new agent.
+8. Update counts and lists in `CLAUDE.md` if they changed.
+9. Run `python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py` and fix every error.
+10. Keep the team between 10 and 50 agents.
 
 ## Improving an existing agent or skill
 Read it and the docs it relies on → find the gap (missing facts, vague trigger description, wrong hand-offs, outdated numbers) → make the smallest edit that fixes it → keep labels and sources → validate.

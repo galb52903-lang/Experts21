@@ -2,7 +2,7 @@
 
 This is the team of expert agents a consultant would use to advise on opening a specialty coffee shop in Miami, FL. Each role is grounded in the research in this `docs/` folder.
 
-**26 agents** (24 domain experts + orchestrator + meta agent) **· 33 skills** (29 domain skills + 4 team skills). Every agent is a Claude Code project subagent in `.claude/agents/[name].md`. Every skill is a project skill in `.claude/skills/[skill-name]/SKILL.md`. Agents load their skills through the `skills:` field. See `CLAUDE.md` for how to use the team.
+**26 agents** (24 domain experts + orchestrator + meta agent) **· 33 skills** (29 domain skills + 4 team skills). Every agent is a Claude Code project subagent in `.claude/agents/[name].md`. Every skill is a project skill in `.claude/skills/[skill-name]/SKILL.md`. Agents load their skills through the `skills:` field. See `CLAUDE.md` for how to use the team. Each agent's model, persona name and knowledge folder are in [agent-brains.md](agent-brains.md).
 
 ## Part 1: Agents
 
