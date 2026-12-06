@@ -3,6 +3,9 @@
   "description": "Ask one coffee shop expert agent a question with the Claude Agent SDK",
   "scripts": {
     "ask": "node ask-agent.mjs",
+    "victor": "node ask-victor.mjs",
+    "rosa": "node ask-rosa.mjs",
+    "check": "node check.mjs",
     "test": "node test-load.mjs"
   },
   "dependencies": {

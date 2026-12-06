@@ -136,7 +136,7 @@ export function loadAgent(name) {
 }
 
 // ------------------------------------------------------------------ main
-async function main() {
+export async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help || (!args.question && !args.dryRun)) {
     console.log(`Usage: node ask-agent.mjs [--agent <name>] [--dry-run] [--quiet] "<question>"

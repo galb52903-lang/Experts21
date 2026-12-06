@@ -31,7 +31,40 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 
 On Windows PowerShell, use `$env:ANTHROPIC_API_KEY="sk-ant-..."` instead. Don't commit the key. Usage is billed to the key's Console account.
 
-## 3. Ask a question
+## 3. Check, then ask
+
+The whole sequence, from the repository root:
+
+```bash
+cd sdk
+```
+
+```bash
+npm install
+```
+
+```bash
+export ANTHROPIC_API_KEY="your-key"
+```
+
+```bash
+npm run check
+```
+
+```bash
+node ask-victor.mjs "Should we sign the Brickell lease as written?"
+```
+
+`npm run check` runs the offline load tests, then confirms `ANTHROPIC_API_KEY` is set. It fails if the key is missing.
+
+There is a shortcut script for each of the two advisors you'll ask most:
+
+- `ask-victor.mjs` asks **Victor**, the Funding & Capital Advisor (`funding-advisor`). On a lease he answers the money side: what the rent and guarantee do to your loan and cash.
+- `ask-rosa.mjs` asks **Rosa**, the real-estate advisor (`site-selection-advisor`). She covers the lease terms themselves: rent, allowance, term and what to negotiate.
+
+For a full lease review, ask both, or use `/ask-experts` in Claude Code, which also brings in the lease attorney.
+
+### More examples
 
 Ask Rosa, the default:
 
@@ -83,6 +116,8 @@ Drop files into `knowledge/<agent-name>/`, for example a lease into `knowledge/s
 | `--agent <name>` | Agent file name in `.claude/agents/` (default `site-selection-advisor`) |
 | `--dry-run` | Load and show the agent; no API call |
 | `--quiet` | Print only the answer |
+
+Scripts: `ask-agent.mjs` (any agent), `ask-victor.mjs`, `ask-rosa.mjs`, `check.mjs` (`npm run check`), `test-load.mjs` (`npm test`).
 
 ## How it maps to the SDK
 
