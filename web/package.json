@@ -1,0 +1,29 @@
+{
+  "name": "coffee-experts-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Chat with the Miami coffee shop expert agents. React + Vite front end, Claude API calls in Netlify Functions.",
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "build": "node scripts/build-data.mjs && vite build",
+    "dev": "node scripts/build-data.mjs && vite",
+    "test": "node scripts/build-data.mjs && node tests/functions.test.mjs && node tests/bundle.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^6.1.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
+    "vite": "^8.4.1"
+  }
+}

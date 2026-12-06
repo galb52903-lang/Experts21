@@ -33,6 +33,7 @@ This project is a team of expert AI advisors for a consultant planning to open a
 - **Give an agent documents:** drop files into `knowledge/[agent-name]/`, e.g. a lease draft into `knowledge/business-lease-attorney/`.
 - **Export an agent as a claude.ai skill:** `python3 exports/build_skill_export.py [agent-name] --export-name [skill-name]` (see `exports/README.md`).
 - **Ask one agent from a script (Claude Agent SDK):** `cd sdk && npm install`, set `ANTHROPIC_API_KEY`, run `npm run check`, then `node ask-victor.mjs "question"`, `node ask-rosa.mjs "question"` or `node ask-agent.mjs --agent [name] "question"` (see `sdk/README.md`).
+- **Web app:** `web/` is a React chat app (one expert, or "Ask the whole team" via the orchestrator) with the Claude API call in Netlify Functions; `netlify.toml` builds it, and only `ANTHROPIC_API_KEY` needs setting in Netlify (see `web/README.md`). It reads the agents, skills, knowledge folders and docs at build time, so pushing changes redeploys them.
 - **Example prompts:** see `docs/how-to-talk-to-your-experts.md`.
 - **Check the team's wiring:** `python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py`
 

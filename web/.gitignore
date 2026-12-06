@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.netlify/
+# generated at build time from the repo (the prompts include knowledge-folder documents)
+src/generated/
+netlify/lib/prompts.generated.mjs

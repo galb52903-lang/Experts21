@@ -1,0 +1,17 @@
+# Netlify builds the chat web app in web/ with no extra settings in the UI.
+# The only thing to add in Netlify is the ANTHROPIC_API_KEY environment variable.
+[build]
+  base = "web"                     # npm install and the build run in web/
+  command = "npm run build"        # reads ../.claude/agents, ../knowledge, ../docs, then builds with Vite
+  publish = "dist"                 # relative to base: web/dist
+  functions = "netlify/functions"  # relative to base: web/netlify/functions
+  # With a base directory, Netlify by default skips builds when nothing in web/ changed.
+  # Also rebuild when the agents, skills, knowledge folders or research change.
+  # (The build is skipped only when this command exits 0, i.e. none of these paths changed.)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../.claude ../knowledge ../docs ../netlify.toml"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
