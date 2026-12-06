@@ -1,0 +1,17 @@
+{
+  "name": "coffee-experts-sdk",
+  "description": "Ask one coffee shop expert agent a question with the Claude Agent SDK",
+  "scripts": {
+    "ask": "node ask-agent.mjs",
+    "test": "node test-load.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.337"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.14"
+  },
+  "version": "1.0.0"
+}
